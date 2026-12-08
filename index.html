@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171713">
+<title>خَرَز | Kharaz</title>
+
+<style>
+:root{
+--bg:#f7f6f2;
+--ink:#191a16;
+--muted:#77786f;
+--line:#e8e6df;
+--dark:#191a16;
+--accent:#b59a68
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:Tahoma,Arial,sans-serif
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+.splash{
+position:fixed;inset:0;z-index:100;
+background:#fbf9f2;
+display:flex;align-items:center;justify-content:center;
+transition:opacity .7s ease,visibility .7s ease
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splashBrand{
+font-size:clamp(64px,16vw,120px);
+font-weight:bold;color:#191a16;letter-spacing:2px
+}
+
+.topbar{
+height:76px;padding:0 5%;
+display:flex;align-items:center;justify-content:space-between;
+background:#fff;border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:5
+}
+.iconbtn{
+border:0;background:transparent;font-size:25px;
+color:var(--ink);padding:8px
+}
+.brand{font-size:27px;font-weight:bold;color:var(--ink)}
+.hero{
+min-height:260px;padding:55px 8%;
+display:flex;align-items:center;justify-content:center;
+text-align:center;
+background:linear-gradient(135deg,#e9e4d8,#f7f6f2 55%,#ddd4c3)
+}
+.hero h1{font-size:clamp(34px,7vw,60px);margin:0 0 15px}
+.hero p{color:#5e5d55;line-height:1.9;margin:0}
+
+.section{max-width:1160px;margin:45px auto;padding:0 22px}
+.sectionhead{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin-bottom:22px
+}
+.sectionhead h2{margin:0;font-size:23px}
+.muted{color:var(--muted)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px}
+.chip{
+border:1px solid var(--line);background:#fff;
+padding:9px 15px;border-radius:30px;color:var(--ink)
+}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+gap:18px
+}
+.product{
+background:#fff;border:1px solid var(--line);
+border-radius:13px;overflow:hidden
+}
+.product img,.placeholder{
+width:100%;height:205px;object-fit:cover;
+background:#e9e5dc;display:flex;align-items:center;
+justify-content:center;color:#aaa;font-size:38px
+}
+.productbody{padding:15px}
+.productbody h3{margin:0 0 9px;font-size:17px}
+.price{font-weight:bold;color:#76603d}
+.productbody p{
+color:var(--muted);font-size:13px;line-height:1.7;min-height:22px
+}
+.primary,.danger,.secondary{
+border:0;border-radius:8px;padding:11px 15px
+}
+.primary{background:var(--dark);color:#fff}
+.secondary{background:#efeee9;color:var(--ink)}
+.danger{background:#f8e8e5;color:#9d3429}
+.smallbtn{
+background:var(--dark);color:#fff;width:100%;
+margin-top:8px;border:0;border-radius:8px;padding:11px 15px
+}
+.empty{
+padding:50px 15px;text-align:center;
+border:1px dashed #d8d5cc;border-radius:13px;
+color:var(--muted);line-height:2
+}
+.footer{
+text-align:center;padding:35px 15px;color:var(--muted);
+font-size:12px;border-top:1px solid var(--line);margin-top:60px
+}
+.drawerback,.modalback{
+position:fixed;inset:0;background:#0007;z-index:20;display:none
+}
+.drawerback.show,.modalback.show{display:block}
+.drawer{
+position:absolute;right:0;top:0;height:100%;
+width:min(330px,88vw);background:#fff;padding:25px;
+box-shadow:-8px 0 30px #0002
+}
+.drawerhead{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:28px
+}
+.drawer button.menuitem{
+width:100%;text-align:right;padding:15px 5px;
+border:0;border-bottom:1px solid var(--line);
+background:#fff;color:var(--ink)
+}
+.modalback{
+display:none;align-items:center;justify-content:center;
+padding:15px;overflow:auto
+}
+.modalback.show{display:flex}
+.modal{
+background:#fff;border-radius:15px;width:min(650px,100%);
+max-height:92vh;overflow:auto;padding:22px
+}
+.modal h2{margin:0 0 18px}
+.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}
+.field label{font-size:13px;color:#555}
+.field input,.field textarea,.field select{
+border:1px solid #ddd;border-radius:8px;
+padding:12px;background:#fff;width:100%;min-width:0
+}
+.field textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+padding:9px 13px;border:1px solid var(--line);
+background:#fff;border-radius:8px
+}
+.tab.active{background:var(--dark);color:#fff}
+.adminrow{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:12px 0;border-bottom:1px solid var(--line)
+}
+.adminrow strong{display:block}
+.adminrow small{color:var(--muted)}
+.adminrow .rowactions{display:flex;gap:6px}
+.rowactions button{padding:7px 9px;border:0;border-radius:7px}
+.choiceTitle{font-size:21px;margin:0 0 8px}
+.choiceText{color:var(--muted);line-height:1.8;margin:0 0 18px}
+.choiceProduct{
+background:#f7f6f2;border:1px solid var(--line);
+border-radius:10px;padding:13px;margin:12px 0 18px
+}
+.choiceActions{display:grid;grid-template-columns:1fr;gap:10px}
+.choiceActions button{width:100%;padding:13px;border-radius:9px}
+.notice{
+font-size:12px;color:#8a6b37;line-height:1.8;
+background:#f7f2e8;padding:11px;border-radius:8px;margin-top:12px
+}
+#cartPage{
+max-width:900px;margin:38px auto;padding:0 22px;min-height:55vh
+}
+#cartPage[hidden],#homeView[hidden]{display:none!important}
+.cartPageHead{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin-bottom:22px
+}
+.cartPageHead h1{font-size:25px;margin:0}
+.cartPageBox{
+background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:20px
+}
+.cartPageItem{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:15px 0;border-bottom:1px solid var(--line)
+}
+.cartPageItem:last-child{border-bottom:0}
+.cartPageItemInfo{
+display:flex;align-items:center;gap:12px;min-width:0
+}
+.cartThumb{
+width:66px;height:66px;object-fit:cover;
+border-radius:9px;background:#eee
+}
+.cartQty{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cartQty button{
+border:0;border-radius:7px;padding:7px 11px;background:#efeee9
+}
+.cartTotal{
+display:flex;justify-content:space-between;
+font-size:19px;font-weight:bold;padding:20px 0 5px
+}
+.whatsappBtn{
+background:#168b50;color:#fff;border:0;border-radius:9px;
+padding:13px 18px;text-decoration:none;
+display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.cartPageActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){
+.topbar{height:66px;padding:0 14px}
+.brand{font-size:23px}
+.hero{min-height:230px;padding:40px 20px}
+.section{margin:32px auto;padding:0 14px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product img,.placeholder{height:155px}
+.productbody{padding:11px}
+.productbody h3{font-size:15px}
+.sectionhead h2{font-size:20px}
+#cartPage{margin:28px auto;padding:0 14px}
+.cartPageBox{padding:13px}
+.cartPageItem{align-items:flex-start}
+.cartThumb{width:54px;height:54px}
+.cartPageHead h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="splash" id="splash" aria-label="العلامة التجارية خَرَز">
+  <div class="splashBrand">خَرَز</div>
+</div>
+
+<header class="topbar">
+  <button class="iconbtn" aria-label="فتح القائمة" onclick="openDrawer()">☰</button>
+  <div class="brand">خَرَز</div>
+  <button class="iconbtn" aria-label="سلة المشتريات" onclick="openCart()">
+    🛒 <span id="cartCount" style="font-size:12px">0</span>
+  </button>
+</header>
+
+<div id="homeView">
+  <section class="hero">
+    <div>
+      <h1>مرحباً بك في خَرَز</h1>
+      <p>مساحة تسوّق خاصة بك.<br>اكتشف ما نعرضه لك.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="sectionhead">
+      <h2>تسوّق</h2>
+      <span class="muted" id="productCount">0 منتج</span>
+    </div>
+    <div id="categoryChips" class="chips"></div>
+    <div id="products" class="grid"></div>
+  </main>
+
+  <footer class="footer">خَرَز | Kharaz</footer>
+</div>
+
+<main id="cartPage" hidden></main>
+
+<div class="drawerback" id="drawerBack"
+  onclick="if(event.target===this)closeDrawer()">
+  <aside class="drawer">
+    <div class="drawerhead">
+      <strong>القائمة</strong>
+      <button class="iconbtn" onclick="closeDrawer()">×</button>
+    </div>
+    <button class="menuitem" onclick="closeDrawer();showStore()">⌂　الرئيسية</button>
+    <button class="menuitem" onclick="closeDrawer();openCart()">🛒　سلة المشتريات</button>
+    <button class="menuitem" onclick="closeDrawer();openAdminEntry()">⚙　إدارة المتجر</button>
+  </aside>
+</div>
+
+<div class="modalback" id="modalBack"
+  onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+/* إعدادات Supabase */
+const SUPABASE_URL = "https://vjfggqnfeimkdlaldkle.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wYCvW2KnkeoLn_wRPq7Gvw_-8pHx6Dz";
+
+const OWNER_UID = "85359950-dd48-476c-a85c-dab0425042ea";
+const WHATSAPP_NUMBER = "966531490507";
+const BUCKET = "product-images";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const STORE_KEY = "kharaz_store_v1";
+
+let state = {
+  products: [],
+  categories: [],
+  cart: []
+};
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(STORE_KEY) || '{"cart":[]}'
+  );
+  state.cart = Array.isArray(saved.cart) ? saved.cart : [];
+} catch {
+  state.cart = [];
+}
+
+let activeCategory = "الكل";
+let adminTab = "products";
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+
+window.addEventListener("load", () => {
+  setTimeout(() => $("splash").classList.add("hide"), 1600);
+});
+
+/* أدوات عامة */
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function money(value) {
+  return (Number(value) || 0).toFixed(2);
+}
+
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify({
+    cart: state.cart
+  }));
+  render();
+}
+
+function showModal(html) {
+  $("modalContent").innerHTML = html;
+  $("modalBack").classList.add("show");
+}
+
+window.closeModal = () => {
+  $("modalBack").classList.remove("show");
+};
+
+window.openDrawer = () => {
+  $("drawerBack").classList.add("show");
+};
+
+window.closeDrawer = () => {
+  $("drawerBack").classList.remove("show");
+};
+
+function notifyError(error, message = "حدث خطأ") {
+  console.error(error);
+  alert(message + "\n" + (error?.message || ""));
+}
+
+/* تحميل المنتجات والأقسام */
+async function loadStore() {
+  const [productsResult, categoriesResult] = await Promise.all([
+    supabase.from("products").select("*").order("created_at"),
+    supabase.from("categories").select("*").order("created_at")
+  ]);
+
+  if (productsResult.error) {
+    console.error(productsResult.error);
+    $("products").innerHTML =
+      '<div class="empty">تعذر تحميل المنتجات. تحقق من إعدادات قاعدة البيانات.</div>';
+    return;
+  }
+
+  if (categoriesResult.error) {
+    console.error(categoriesResult.error);
+  }
+
+  state.products = (productsResult.data || []).map(p => ({
+    ...p,
+    image: p.image_url || ""
+  }));
+
+  state.categories = (categoriesResult.data || []).map(c => c.name);
+
+  render();
+}
+
+/* عرض المنتجات */
+function render() {
+  if (!$("products")) return;
+
+  const categories = ["الكل", ...state.categories];
+
+  if (!categories.includes(activeCategory)) {
+    activeCategory = "الكل";
+  }
+
+  $("categoryChips").innerHTML = categories.map(c => `
+    <button class="chip ${activeCategory === c ? "active" : ""}"
+      onclick="setCategory('${escapeHtml(c)}')">
+      ${escapeHtml(c)}
+    </button>
+  `).join("");
+
+  const products = state.products.filter(p =>
+    activeCategory === "الكل" || p.category === activeCategory
+  );
+
+  $("productCount").textContent = state.products.length + " منتج";
+
+  $("products").innerHTML = products.length
+    ? products.map(p => `
+      <article class="product"
+        onclick="openProductChoice('${p.id}')"
+        style="cursor:pointer">
+
+        ${p.image
+          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`
+          : `<div class="placeholder">خَرَز</div>`
+        }
+
+        <div class="productbody">
+          <h3>${escapeHtml(p.name)}</h3>
+          <div class="price">${money(p.price)} ر.س</div>
+          <p>${escapeHtml(p.description || "")}</p>
+          <button class="smallbtn"
+            onclick="event.stopPropagation();openProductChoice('${p.id}')">
+            عرض خيارات المنتج
+          </button>
+        </div>
+      </article>
+    `).join("")
+    : `<div class="empty" style="grid-column:1/-1">
+        لا توجد منتجات معروضة حالياً.<br>
+        يمكنك إضافة منتجاتك من قائمة الإدارة ☰
+      </div>`;
+
+  $("cartCount").textContent = state.cart.reduce(
+    (total, item) => total + (Number(item.qty) || 0), 0
+  );
+
+  if (!$("cartPage").hidden) renderCartPage();
+}
+
+window.setCategory = category => {
+  activeCategory = category;
+  render();
+};
+
+window.openProductChoice = id => {
+  const product = state.products.find(p => p.id === id);
+  if (!product) return;
+
+  showModal(`
+    <h2 class="choiceTitle">ماذا تريد أن تفعل؟</h2>
+    <p class="choiceText">اختر كيف ترغب بمتابعة منتجك.</p>
+
+    <div class="choiceProduct">
+      <strong>${escapeHtml(product.name)}</strong>
+      <div class="price" style="margin-top:7px">
+        ${money(product.price)} ر.س
+      </div>
+    </div>
+
+    <div class="choiceActions">
+      <button class="primary"
+        onclick="addToCart('${product.id}');closeModal()">
+        إكمال التسوق
+      </button>
+
+      <button class="whatsappBtn"
+        onclick="addToCart('${product.id}');closeModal();openCart()">
+        شراء المنتج
+      </button>
+
+      <button class="secondary" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+};
+
+window.addToCart = id => {
+  const product = state.products.find(p => p.id === id);
+  if (!product) return;
+
+  const item = state.cart.find(x => x.id === id);
+
+  if (item) item.qty++;
+  else state.cart.push({ id, qty: 1 });
+
+  save();
+};
+
+/* السلة */
+window.openCart = () => {
+  closeDrawer();
+  $("homeView").hidden = true;
+  $("cartPage").hidden = false;
+  renderCartPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.showStore = () => {
+  $("cartPage").hidden = true;
+  $("homeView").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function renderCartPage() {
+  const rows = state.cart.map(item => {
+    const product = state.products.find(p => p.id === item.id);
+    if (!product) return "";
+
+    return `
+      <div class="cartPageItem">
+        <div class="cartPageItemInfo">
+          ${product.image
+            ? `<img class="cartThumb" src="${escapeHtml(product.image)}" alt="">`
+            : `<div class="cartThumb" style="display:grid;place-items:center">خَرَز</div>`
+          }
+
+          <div>
+            <strong>${escapeHtml(product.name)}</strong>
+            <div class="muted">${money(product.price)} ر.س للقطعة</div>
+          </div>
+        </div>
+
+        <div class="cartQty">
+          <button onclick="changeQty('${product.id}',-1)">−</button>
+          <strong>${item.qty}</strong>
+          <button onclick="changeQty('${product.id}',1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const total = state.cart.reduce((sum, item) => {
+    const product = state.products.find(p => p.id === item.id);
+    return sum + (product ? Number(product.price) * item.qty : 0);
+  }, 0);
+
+  $("cartPage").innerHTML = `
+    <div class="cartPageHead">
+      <h1>سلة المشتريات</h1>
+      <button class="secondary" onclick="showStore()">← متابعة التسوق</button>
+    </div>
+
+    <div class="cartPageBox">
+      ${rows || '<div class="empty">سلتك فارغة حالياً. أضف منتجات من المتجر أولاً.</div>'}
+
+      <div class="cartTotal">
+        <span>الإجمالي</span>
+        <span>${total.toFixed(2)} ر.س</span>
+      </div>
+
+      <div class="cartPageActions">
+        <button class="whatsappBtn" onclick="sendCartToWhatsApp()">
+          تأكيد الطلب عبر واتساب
+        </button>
+        <button class="secondary" onclick="whatsappContact()">
+          تواصل معنا عبر واتساب
+        </button>
+        ${state.cart.length
+          ? '<button class="danger" onclick="clearCart()">إفراغ السلة</button>'
+          : ""}
+      </div>
+    </div>
+  `;
+}
+
+window.changeQty = (id, delta) => {
+  const item = state.cart.find(x => x.id === id);
+  if (!item) return;
+
+  item.qty += delta;
+
+  if (item.qty <= 0) {
+    state.cart = state.cart.filter(x => x.id !== id);
+  }
+
+  save();
+};
+
+window.clearCart = () => {
+  if (!confirm("هل تريد إفراغ السلة؟")) return;
+  state.cart = [];
+  save();
+};
+
+window.whatsappContact = () => {
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent("مرحباً، أود التواصل مع متجر خَرَز.");
+
+  window.open(url, "_blank", "noopener");
+};
+
+window.sendCartToWhatsApp = () => {
+  if (!state.cart.length) {
+    whatsappContact();
+    return;
+  }
+
+  const rows = state.cart.map(item => {
+    const p = state.products.find(x => x.id === item.id);
+    return p
+      ? `- ${p.name} × ${item.qty} = ${Number(p.price) * item.qty} ر.س`
+      : "";
+  }).filter(Boolean);
+
+  const total = state.cart.reduce((sum, item) => {
+    const p = state.products.find(x => x.id === item.id);
+    return sum + (p ? Number(p.price) * item.qty : 0);
+  }, 0);
+
+  const message =
+    "مرحباً متجر خَرَز، أريد طلب المنتجات التالية:\n" +
+    rows.join("\n") +
+    "\nالإجمالي: " + total.toFixed(2) + " ر.س";
+
+  window.open(
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message),
+    "_blank",
+    "noopener"
+  );
+};
+
+/* التحقق من المالك */
+async function checkOwner() {
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error) {
+    isAdmin = false;
+    return false;
+  }
+
+  isAdmin = data.user?.id === OWNER_UID;
+  return isAdmin;
+}
+
+async function requireOwner() {
+  const allowed = await checkOwner();
+
+  if (!allowed) {
+    alert("هذه العملية متاحة لحساب مالك المتجر فقط.");
+    return false;
+  }
+
+  return true;
+}
+
+/* دخول لوحة الإدارة */
+window.openAdminEntry = async () => {
+  if (await checkOwner()) {
+    openAdminPanel();
+    return;
+  }
+
+  showModal(`
+    <h2>دخول المالك</h2>
+
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input id="ownerEmail" type="email"
+        autocomplete="username" placeholder="البريد الإلكتروني">
+    </div>
+
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input id="ownerPass" type="password"
+        autocomplete="current-password" placeholder="كلمة المرور">
+    </div>
+
+    <div id="loginError" class="muted"></div>
+
+    <div class="actions">
+      <button class="primary" id="loginBtn">دخول</button>
+      <button class="secondary" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+
+  $("loginBtn").onclick = loginAdmin;
+};
+
+async function loginAdmin() {
+  const email = $("ownerEmail")?.value.trim() || "";
+  const password = $("ownerPass")?.value || "";
+  const errorBox = $("loginError");
+
+  if (!email || !password) {
+    errorBox.textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "جارٍ الدخول...";
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    if (data.user?.id !== OWNER_UID) {
+      await supabase.auth.signOut();
+      throw new Error("هذا الحساب ليس حساب مالك المتجر.");
+    }
+
+    isAdmin = true;
+    openAdminPanel();
+
+  } catch (error) {
+    errorBox.textContent = error.message || "تعذر تسجيل الدخول.";
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "دخول";
+  }
+}
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  isAdmin = session?.user?.id === OWNER_UID;
+});
+
+/* لوحة الإدارة */
+function openAdminPanel() {
+  adminTab = "products";
+  renderAdmin();
+}
+
+function renderAdmin() {
+  if (!isAdmin) return;
+
+  const tabs = `
+    <div class="tabs">
+      <button class="tab ${adminTab === "products" ? "active" : ""}"
+        onclick="setAdminTab('products')">المنتجات</button>
+
+      <button class="tab ${adminTab === "categories" ? "active" : ""}"
+        onclick="setAdminTab('categories')">الأقسام</button>
+
+      <button class="tab ${adminTab === "settings" ? "active" : ""}"
+        onclick="setAdminTab('settings')">الإعدادات</button>
+    </div>
+  `;
+
+  let body = "";
+
+  if (adminTab === "products") {
+    body = `
+      <div class="actions" style="margin:0 0 12px">
+        <button class="primary" onclick="productForm()">＋ إضافة منتج</button>
+      </div>
+
+      ${state.products.length
+        ? state.products.map(p => `
+          <div class="adminrow">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <small>${escapeHtml(p.category || "بدون قسم")} · ${money(p.price)} ر.س</small>
+            </div>
+
+            <div class="rowactions">
+              <button class="secondary" onclick="productForm('${p.id}')">تعديل</button>
+              <button class="danger" onclick="deleteProduct('${p.id}')">حذف</button>
+            </div>
+          </div>
+        `).join("")
+        : '<div class="empty">لم تضف أي منتجات بعد.</div>'
+      }
+    `;
+  }
+
+  if (adminTab === "categories") {
+    body = `
+      <div class="field">
+        <label>اسم القسم الجديد</label>
+        <input id="categoryName" placeholder="اكتب اسم القسم">
+      </div>
+
+      <button class="primary" onclick="addCategory()">إضافة القسم</button>
+
+      <div style="margin-top:18px">
+        ${state.categories.length
+          ? state.categories.map(c => `
+            <div class="adminrow">
+              <strong>${escapeHtml(c)}</strong>
+              <button class="danger"
+                onclick="deleteCategory('${escapeHtml(c)}')">حذف</button>
+            </div>
+          `).join("")
+          : '<div class="empty">لم تنشئ أقساماً بعد.</div>'
+        }
+      </div>
+    `;
+  }
+
+  if (adminTab === "settings") {
+    body = `
+      <p>إدارة إعدادات المتجر.</p>
+      <div class="notice">
+        المنتجات والأقسام محفوظة في قاعدة البيانات السحابية.
+        ستظهر التغييرات للزوار عند تحديث بيانات المتجر.
+      </div>
+      <div class="actions">
+        <button class="danger" onclick="logoutAdmin()">تسجيل الخروج</button>
+      </div>
+    `;
+  }
+
+  showModal(`
+    <div class="sectionhead">
+      <h2>لوحة تحكم خَرَز</h2>
+      <button class="iconbtn" onclick="closeModal()">×</button>
+    </div>
+    ${tabs}
+    ${body}
+  `);
+}
+
+window.setAdminTab = tab => {
+  adminTab = tab;
+  renderAdmin();
+};
+
+/* نموذج المنتج */
+window.productForm = (id = "") => {
+  if (!isAdmin) return;
+
+  const p = state.products.find(x => x.id === id) || {
+    name: "",
+    price: "",
+    category: "",
+    description: "",
+    image: ""
+  };
+
+  showModal(`
+    <h2>${id ? "تعديل المنتج" : "إضافة منتج"}</h2>
+
+    <div class="field">
+      <label>اسم المنتج</label>
+      <input id="pName" value="${escapeHtml(p.name)}">
+    </div>
+
+    <div class="field">
+      <label>السعر (ريال)</label>
+      <input id="pPrice" type="number" min="0" step="0.01"
+        value="${escapeHtml(p.price)}">
+    </div>
+
+    <div class="field">
+      <label>القسم (اختياري)</label>
+      <select id="pCategory">
+        <option value="">بدون قسم</option>
+        ${state.categories.map(c => `
+          <option ${p.category === c ? "selected" : ""}
+            value="${escapeHtml(c)}">${escapeHtml(c)}</option>
+        `).join("")}
+      </select>
+    </div>
+
+    <div class="field">
+      <label>وصف المنتج</label>
+      <textarea id="pDescription">${escapeHtml(p.description)}</textarea>
+    </div>
+
+    <div class="field">
+      <label>صورة المنتج</label>
+      <input id="pImage" type="file" accept="image/*">
+      <small class="muted">
+        ${p.image ? "يمكنك اختيار صورة جديدة أو ترك الصورة الحالية." : "اختر صورة من جهازك."}
+      </small>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="saveProdBtn">حفظ المنتج</button>
+      <button class="secondary" onclick="setAdminTab('products')">رجوع</button>
+    </div>
+  `);
+
+  $("saveProdBtn").onclick = () => saveProduct(id);
+};
+
+/* رفع الصور إلى Supabase Storage */
+async function uploadProductImage(file) {
+  const extension = (file.name.split(".").pop() || "jpg")
+    .toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  const path = `${crypto.randomUUID()}.${extension}`;
+
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, file, {
+      cacheControl: "3600",
+      upsert: false,
+      contentType: file.type
+    });
+
+  if (error) throw error;
+
+  const { data } = supabase.storage
+    .from(BUCKET)
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+/* حفظ المنتج */
+async function saveProduct(id) {
+  if (!(await requireOwner())) return;
+
+  const name = $("pName").value.trim();
+  const price = $("pPrice").value;
+
+  if (!name || price === "" || !Number.isFinite(Number(price)) || Number(price) < 0) {
+    alert("أدخل اسم المنتج وسعراً صحيحاً.");
+    return;
+  }
+
+  const old = state.products.find(p => p.id === id);
+  let imageUrl = old?.image_url || old?.image || "";
+
+  const file = $("pImage").files[0];
+
+  try {
+    $("saveProdBtn").disabled = true;
+    $("saveProdBtn").textContent = "جارٍ الحفظ...";
+
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        throw new Error("اختر ملف صورة صالحاً.");
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error("حجم الصورة أكبر من 5 ميجابايت.");
+      }
+
+      imageUrl = await uploadProductImage(file);
+    }
+
+    const item = {
+      name,
+      price: Number(price),
+      category: $("pCategory").value,
+      description: $("pDescription").value.trim(),
+      image_url: imageUrl
+    };
+
+    let result;
+
+    if (id) {
+      result = await supabase
+        .from("products")
+        .update(item)
+        .eq("id", id);
+    } else {
+      result = await supabase
+        .from("products")
+        .insert(item);
+    }
+
+    if (result.error) throw result.error;
+
+    await loadStore();
+    adminTab = "products";
+    renderAdmin();
+
+  } catch (error) {
+    notifyError(error, "تعذر حفظ المنتج");
+    $("saveProdBtn").disabled = false;
+    $("saveProdBtn").textContent = "حفظ المنتج";
+  }
+}
+
+/* حذف منتج */
+window.deleteProduct = async id => {
+  if (!(await requireOwner())) return;
+  if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+
+  try {
+    const { error } = await supabase
+      .from("products")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadStore();
+    renderAdmin();
+
+  } catch (error) {
+    notifyError(error, "تعذر حذف المنتج");
+  }
+};
+
+/* إضافة قسم */
+window.addCategory = async () => {
+  if (!(await requireOwner())) return;
+
+  const name = $("categoryName").value.trim();
+
+  if (!name) {
+    alert("اكتب اسم القسم.");
+    return;
+  }
+
+  if (state.categories.includes(name)) {
+    alert("هذا القسم موجود بالفعل.");
+    return;
+  }
+
+  try {
+    const { error } = await supabase
+      .from("categories")
+      .insert({ name });
+
+    if (error) throw error;
+
+    await loadStore();
+    adminTab = "categories";
+    renderAdmin();
+
+  } catch (error) {
+    notifyError(error, "تعذرت إضافة القسم");
+  }
+};
+
+/* حذف قسم */
+window.deleteCategory = async name => {
+  if (!(await requireOwner())) return;
+
+  if (!confirm("حذف القسم؟ المنتجات التابعة له ستبقى بدون قسم.")) return;
+
+  try {
+    const { error } = await supabase
+      .from("categories")
+      .delete()
+      .eq("name", name);
+
+    if (error) throw error;
+
+    await loadStore();
+    adminTab = "categories";
+    renderAdmin();
+
+  } catch (error) {
+    notifyError(error, "تعذر حذف القسم");
+  }
+};
+
+/* تسجيل الخروج */
+window.logoutAdmin = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    notifyError(error, "تعذر تسجيل الخروج");
+    return;
+  }
+
+  isAdmin = false;
+  closeModal();
+  alert("تم تسجيل الخروج.");
+};
+
+/* بدء تشغيل المتجر */
+await checkOwner();
+await loadStore();
+
+/* تحديث المنتجات والأقسام دورياً */
+setInterval(loadStore, 20000);
+
+</script>
+
+</body>
+</html>
